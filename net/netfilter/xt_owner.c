@@ -181,10 +181,8 @@ owner_mt(const struct sk_buff *skb, struct xt_action_param *par)
 		 */
 		return false;
 
-	read_lock_bh(&sk->sk_callback_lock);
-	filp = sk->sk_socket ? sk->sk_socket->file : NULL;
-	if (filp == NULL) {
-		read_unlock_bh(&sk->sk_callback_lock);
+	filp = sk->sk_socket->file;
+	if (filp == NULL)
 		return ((info->match ^ info->invert) &
 				(XT_OWNER_UID | XT_OWNER_GID)) == 0;
 
@@ -195,21 +193,17 @@ owner_mt(const struct sk_buff *skb, struct xt_action_param *par)
 			uid_lte(filp->f_cred->fsuid, uid_max)) ^
 			!(info->invert & XT_OWNER_UID))
 			return false;
-		}
 	}
 
 	if (info->match & XT_OWNER_GID) {
-		unsigned int i, match = false;
 		kgid_t gid_min = make_kgid(net->user_ns, info->gid_min);
 		kgid_t gid_max = make_kgid(net->user_ns, info->gid_max);
 		if ((gid_gte(filp->f_cred->fsgid, gid_min) &&
 			gid_lte(filp->f_cred->fsgid, gid_max)) ^
 		 	!(info->invert & XT_OWNER_GID))
 			return false;
-		}
 	}
 
-	read_unlock_bh(&sk->sk_callback_lock);
 	return true;
 }
 
