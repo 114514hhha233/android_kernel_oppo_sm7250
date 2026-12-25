@@ -90,7 +90,6 @@ struct ipv6_params {
 	__s32 autoconf;
 };
 extern struct ipv6_params ipv6_defaults;
-#include <linux/icmpv6.h>
 #include <linux/tcp.h>
 #include <linux/udp.h>
 
@@ -154,6 +153,7 @@ static inline bool ipv6_l3mdev_skb(__u16 flags)
 
 #define IP6CB(skb)	((struct inet6_skb_parm*)((skb)->cb))
 #define IP6CBMTU(skb)	((struct ip6_mtuinfo *)((skb)->cb))
+#include <linux/icmpv6.h>
 
 static inline int inet6_iif(const struct sk_buff *skb)
 {
