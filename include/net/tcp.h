@@ -2234,4 +2234,10 @@ void clean_acked_data_disable(struct inet_connection_sock *icsk);
 
 #endif
 
+
+extern const struct tcp_request_sock_ops tcp_request_sock_ipv4_ops;
+#if IS_ENABLED(CONFIG_IPV6)
+extern const struct tcp_request_sock_ops tcp_request_sock_ipv6_ops;
+#endif
+
 #endif	/* _TCP_H */
