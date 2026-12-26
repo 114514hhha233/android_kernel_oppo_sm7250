@@ -131,6 +131,12 @@ void nmi_panic(struct pt_regs *regs, const char *msg)
 }
 EXPORT_SYMBOL(nmi_panic);
 
+void check_panic_on_warn(const char *origin)
+{
+	if (panic_on_warn)
+		panic("%s: panic_on_warn set ...\n", origin);
+}
+
 #ifdef CONFIG_OPLUS_FEATURE_PANIC_FLUSH
 extern int panic_flush_device_cache(int timeout);
 #endif
